@@ -5212,7 +5212,7 @@ function renderLanding(container, { settings, siteContent, themes, demos, user, 
     if (!modalRoot) return;
     const previewUrl = theme.template_type === 'custom_zip' && theme.entry_url
       ? `${theme.entry_url}?to=Tamu+Undangan&groom=${encodeURIComponent('Raka')}&bride=${encodeURIComponent('Nadya')}`
-      : `/u/${encodeURIComponent(demoSlug)}?theme=${encodeURIComponent(theme.slug)}&to=Tamu+Undangan`;
+      : `${window.location.href.split('#')[0]}#/u/${encodeURIComponent(demoSlug)}?theme=${encodeURIComponent(theme.slug)}&to=Tamu+Undangan`;
     const chooseHref = user && user.role === 'client' ? '/client' : `/login?tab=register&theme=${theme.id}`;
 
     const backdrop = document.createElement('div');
@@ -5757,7 +5757,7 @@ function renderLanding(container, { settings, siteContent, themes, demos, user, 
             <p>${esc(ctaCfg.desc || '')}</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px; min-width:190px;">
-            <a href="/login?tab=register" data-link="/login?tab=register" class="btn btn-champagne">${esc(ctaCfg.btn_primary || 'Mulai Sekarang →')}</a>
+            <a href="#/login?tab=register" data-link="/login?tab=register" class="btn btn-champagne">${esc(ctaCfg.btn_primary || 'Mulai Sekarang →')}</a>
             <a href="https://wa.me/${esc(waPhone)}?text=${encodeURIComponent(`Halo Admin ${brand}, saya ingin konsultasi tema undangan.`)}" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
               ${icon('whatsapp', 'icon icon-sm')} ${esc(ctaCfg.btn_secondary || 'Konsultasi Gratis')}
             </a>
@@ -5788,9 +5788,9 @@ function renderLanding(container, { settings, siteContent, themes, demos, user, 
           <div>
             <h4>Akses Platform</h4>
             <ul>
-              <li><a href="/order" data-link="/order">Pesan Undangan</a></li>
-              <li><a href="/login" data-link="/login">Login Client</a></li>
-              <li><a href="/login" data-link="/login">Login Admin</a></li>
+              <li><a href="#/order" data-link="/order">Pesan Undangan</a></li>
+              <li><a href="#/login" data-link="/login">Login Client</a></li>
+              <li><a href="#/login" data-link="/login">Login Admin</a></li>
               <li><a href="#harga">Paket &amp; Harga</a></li>
             </ul>
           </div>
@@ -11079,7 +11079,7 @@ document.addEventListener('click', (e) => {
   navigate(link.getAttribute('data-link'));
 });
 
-window.addEventListener('hashchange', () => route()); window.addEventListener('popstate', () => {
+window.addEventListener('hashchange', () => { if (!window.location.hash || window.location.hash.startsWith('#/')) route(); }); window.addEventListener('popstate', () => {
   route();
 });
 
